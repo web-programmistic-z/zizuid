@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zizu Kirish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid" aria-hidden="true"></div>
+    <main class="login-card">
+        <div class="card-header">
+            <div class="language-switcher" aria-label="Tilni tanlang">
+                <button type="button" class="active" data-lang="uz">UZ</button>
+                <button type="button" data-lang="ru">RU</button>
+                <button type="button" data-lang="en">EN</button>
+                <button type="button" data-lang="ar">AR</button>
+                <button type="button" data-lang="zh">ZH</button>
+                <button type="button" data-lang="ko">KO</button>
+                <button type="button" data-lang="hi">HI</button>
+                <button type="button" data-lang="fr">FR</button>
+                <button type="button" data-lang="ka">KA</button>
+                <button type="button" data-lang="de">DE</button>
+                <button type="button" data-lang="tr">TR</button>
+                <button type="button" data-lang="es">ES</button>
+                <button type="button" data-lang="pt">PT</button>
+                <button type="button" data-lang="cs">CS</button>
+            </div>
+            <h1 data-text="title">Zizu ID tizimi</h1>
+        </div>
+        <p class="subtitle" data-text="subtitle">Hisobingizga kiring</p>
+        <p class="subtitle" data-text="description">Zizu id security free ceo system</p>
+        <form>
+            <div class="form-field">
+                <label for="student-id">ID</label>
+                <input id="student-id" name="student-id" type="text" value="z7idz" pattern="z7idz" maxlength="5" data-placeholder="idPlaceholder" placeholder="ID raqamingizni kiriting" autocomplete="username" required>
+            </div>
+
+            <div class="form-field">
+                <label for="password" data-text="password">Parol</label>
+                <div class="password-field">
+                    <input id="password" name="password" type="password" inputmode="numeric" pattern="[0-9]{1,7}" maxlength="7" data-placeholder="passwordPlaceholder" placeholder="Parolingizni kiriting" autocomplete="current-password" required>
+                    <button class="password-toggle" type="button" data-toggle-label="showPassword" aria-label="Parolni ko'rsatish" aria-pressed="false">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" data-text="login">Kirish</button>
+        </form>
+    </main>
+    <script>
+        const backgroundGrid = document.querySelector(".background-grid");
+        const tileColors = ["#2563eb", "#7c3aed", "#10b981", "#f472b6", "#f59e0b"];
+
+        function createBackgroundGrid() {
+            backgroundGrid.replaceChildren();
+            const tileSize = window.innerWidth <= 520 ? 17 : 19;
+            const columns = Math.ceil(window.innerWidth / tileSize);
+            const rows = Math.ceil(window.innerHeight / tileSize);
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < columns * rows; i++) {
+                const tile = document.createElement("span");
+                tile.style.setProperty("--tile-color", tileColors[i % tileColors.length]);
+                fragment.appendChild(tile);
+            }
+
+            backgroundGrid.appendChild(fragment);
+        }
+
+        createBackgroundGrid();
+        window.addEventListener("resize", createBackgroundGrid);
+
+        backgroundGrid.addEventListener("pointermove", (event) => {
+            const tile = event.target.closest("span");
+            if (!tile) return;
+            tile.classList.remove("active");
+            requestAnimationFrame(() => tile.classList.add("active"));
+            window.setTimeout(() => tile.classList.remove("active"), 850);
+        });
+
+        backgroundGrid.addEventListener("pointerdown", (event) => {
+            const tile = event.target.closest("span");
+            if (!tile) return;
+            tile.classList.add("active");
+            window.setTimeout(() => tile.classList.remove("active"), 1200);
+        });
+
+        backgroundGrid.addEventListener("pointerleave", () => {
+            backgroundGrid.querySelectorAll(".active").forEach((tile) => tile.classList.remove("active"));
+        });
+
+        const translations = {
+            uz: {
+                title: "Zizu ID tizimi",
+                subtitle: "Hisobingizga kiring",
+                description: "Zizu id security free ceo system",
+                password: "Parol",
+                idPlaceholder: "ID raqamingizni kiriting",
+                passwordPlaceholder: "Parolingizni kiriting",
+                login: "Kirish",
+                showPassword: "Parolni ko'rsatish",
+                hidePassword: "Parolni yashirish"
+            },
+            ru: {
+                title: "Zizu ID система",
+                subtitle: "Войдите в свой аккаунт",
+                description: "Zizu id security free ceo system",
+                password: "Пароль",
+                idPlaceholder: "Введите ваш ID",
+                passwordPlaceholder: "Введите ваш пароль",
+                login: "Войти",
+                showPassword: "Показать пароль",
+                hidePassword: "Скрыть пароль"
+            },
+            en: {
+                title: "Zizu ID System",
+                subtitle: "Sign in to your account",
+                description: "Zizu id security free ceo system",
+                password: "Password",
+                idPlaceholder: "Enter your ID",
+                passwordPlaceholder: "Enter your password",
+                login: "Sign in",
+                showPassword: "Show password",
+                hidePassword: "Hide password"
+            },
+            ar: {
+                title: "نظام Zizu ID",
+                subtitle: "تسجيل الدخول إلى حسابك",
+                description: "Zizu id security free ceo system",
+                password: "كلمة المرور",
+                idPlaceholder: "أدخل معرفك",
+                passwordPlaceholder: "أدخل كلمة المرور",
+                login: "تسجيل الدخول",
+                showPassword: "إظهار كلمة المرور",
+                hidePassword: "إخفاء كلمة المرور"
+            },
+            zh: {
+                title: "Zizu ID 系统",
+                subtitle: "登录您的账户",
+                description: "Zizu id security free ceo system",
+                password: "密码",
+                idPlaceholder: "请输入您的 ID",
+                passwordPlaceholder: "请输入您的密码",
+                login: "登录",
+                showPassword: "显示密码",
+                hidePassword: "隐藏密码"
+            },
+            ko: {
+                title: "Zizu ID 시스템",
+                subtitle: "계정에 로그인하세요",
+                description: "Zizu id security free ceo system",
+                password: "비밀번호",
+                idPlaceholder: "ID를 입력하세요",
+                passwordPlaceholder: "비밀번호를 입력하세요",
+                login: "로그인",
+                showPassword: "비밀번호 표시",
+                hidePassword: "비밀번호 숨기기"
+            },
+            hi: {
+                title: "Zizu ID सिस्टम",
+                subtitle: "अपने खाते में साइन इन करें",
+                description: "Zizu id security free ceo system",
+                password: "पासवर्ड",
+                idPlaceholder: "अपना ID दर्ज करें",
+                passwordPlaceholder: "अपना पासवर्ड दर्ज करें",
+                login: "साइन इन करें",
+                showPassword: "पासवर्ड दिखाएं",
+                hidePassword: "पासवर्ड छिपाएं"
+            },
+            fr: {
+                title: "Système Zizu ID",
+                subtitle: "Connectez-vous à votre compte",
+                description: "Zizu id security free ceo system",
+                password: "Mot de passe",
+                idPlaceholder: "Entrez votre ID",
+                passwordPlaceholder: "Entrez votre mot de passe",
+                login: "Se connecter",
+                showPassword: "Afficher le mot de passe",
+                hidePassword: "Masquer le mot de passe"
+            },
+            ka: {
+                title: "Zizu ID სისტემა",
+                subtitle: "შედით თქვენს ანგარიშში",
+                description: "Zizu id security free ceo system",
+                password: "პაროლი",
+                idPlaceholder: "შეიყვანეთ თქვენი ID",
+                passwordPlaceholder: "შეიყვანეთ თქვენი პაროლი",
+                login: "შესვლა",
+                showPassword: "პაროლის ჩვენება",
+                hidePassword: "პაროლის დამალვა"
+            },
+            de: {
+                title: "Zizu-ID-System",
+                subtitle: "Melden Sie sich bei Ihrem Konto an",
+                description: "Zizu id security free ceo system",
+                password: "Passwort",
+                idPlaceholder: "Geben Sie Ihre ID ein",
+                passwordPlaceholder: "Geben Sie Ihr Passwort ein",
+                login: "Anmelden",
+                showPassword: "Passwort anzeigen",
+                hidePassword: "Passwort verbergen"
+            },
+            tr: {
+                title: "Zizu ID Sistemi",
+                subtitle: "Hesabınıza giriş yapın",
+                description: "Zizu id security free ceo system",
+                password: "Parola",
+                idPlaceholder: "ID'nizi girin",
+                passwordPlaceholder: "Parolanızı girin",
+                login: "Giriş yap",
+                showPassword: "Parolayı göster",
+                hidePassword: "Parolayı gizle"
+            },
+            es: {
+                title: "Sistema Zizu ID",
+                subtitle: "Inicia sesión en tu cuenta",
+                description: "Zizu id security free ceo system",
+                password: "Contraseña",
+                idPlaceholder: "Introduce tu ID",
+                passwordPlaceholder: "Introduce tu contraseña",
+                login: "Iniciar sesión",
+                showPassword: "Mostrar contraseña",
+                hidePassword: "Ocultar contraseña"
+            },
+            pt: {
+                title: "Sistema Zizu ID",
+                subtitle: "Entre na sua conta",
+                description: "Zizu id security free ceo system",
+                password: "Senha",
+                idPlaceholder: "Digite seu ID",
+                passwordPlaceholder: "Digite sua senha",
+                login: "Entrar",
+                showPassword: "Mostrar senha",
+                hidePassword: "Ocultar senha"
+            },
+            cs: {
+                title: "Systém Zizu ID",
+                subtitle: "Přihlaste se ke svému účtu",
+                description: "Zizu id security free ceo system",
+                password: "Heslo",
+                idPlaceholder: "Zadejte své ID",
+                passwordPlaceholder: "Zadejte své heslo",
+                login: "Přihlásit se",
+                showPassword: "Zobrazit heslo",
+                hidePassword: "Skrýt heslo"
+            }
+        };
+
+        let currentLanguage = "uz";
+        const passwordInput = document.getElementById("password");
+        const passwordToggle = document.querySelector(".password-toggle");
+        const loginForm = document.querySelector("form");
+
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const idInput = document.getElementById("student-id");
+            if (idInput.value.trim().toLowerCase() === "z7idz" && passwordInput.value === "1234123") {
+                window.location.href = "dashboard.html";
+            } else {
+                passwordInput.setCustomValidity("ID yoki parol noto'g'ri");
+                passwordInput.reportValidity();
+                passwordInput.addEventListener("input", () => passwordInput.setCustomValidity(""), { once: true });
+            }
+        });
+
+        passwordToggle.addEventListener("click", () => {
+            const isHidden = passwordInput.type === "password";
+            passwordInput.type = isHidden ? "text" : "password";
+            passwordToggle.innerHTML = isHidden
+                ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+            passwordToggle.setAttribute("aria-label", isHidden ? translations[currentLanguage].hidePassword : translations[currentLanguage].showPassword);
+            passwordToggle.setAttribute("aria-pressed", String(isHidden));
+        });
+
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+            button.addEventListener("click", () => {
+                currentLanguage = button.dataset.lang;
+                document.documentElement.lang = currentLanguage;
+                document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+                document.querySelectorAll("[data-lang]").forEach((item) => item.classList.toggle("active", item === button));
+                document.querySelectorAll("[data-text]").forEach((item) => {
+                    item.textContent = translations[currentLanguage][item.dataset.text];
+                });
+                document.querySelectorAll("[data-placeholder]").forEach((item) => {
+                    item.placeholder = translations[currentLanguage][item.dataset.placeholder];
+                });
+                passwordToggle.setAttribute("aria-label", passwordInput.type === "password"
+                    ? translations[currentLanguage].showPassword
+                    : translations[currentLanguage].hidePassword);
+            });
+        });
+    </script>
+</body>
+</html>
