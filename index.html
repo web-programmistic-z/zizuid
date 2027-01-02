@@ -34,7 +34,7 @@
         <form>
             <div class="form-field">
                 <label for="student-id">ID</label>
-                <input id="student-id" name="student-id" type="text" value="z7idz" pattern="z7idz" maxlength="5" data-placeholder="idPlaceholder" placeholder="ID raqamingizni kiriting" autocomplete="username" required>
+                <input id="student-id" name="student-id" type="text" pattern="z7idz" maxlength="5" data-placeholder="idPlaceholder" placeholder="ID raqamingizni kiriting" autocomplete="off" required>
             </div>
 
             <div class="form-field">
@@ -265,6 +265,15 @@
                 passwordInput.reportValidity();
                 passwordInput.addEventListener("input", () => passwordInput.setCustomValidity(""), { once: true });
             }
+        });
+
+        window.addEventListener("pageshow", () => {
+            document.getElementById("student-id").value = "";
+            passwordInput.value = "";
+        });
+
+        document.getElementById("student-id").addEventListener("input", () => {
+            document.getElementById("student-id").setCustomValidity("");
         });
 
         passwordToggle.addEventListener("click", () => {
